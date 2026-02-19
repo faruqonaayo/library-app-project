@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Library</title>
+  </head>
+  <body>
+    <h1>My Library</h1>
+    <ul>
+      {% if not books %}
+        <p>Library is empty.</p>
+      {% else %}
+        {% for book in books %}
+          <li><a href="/delete/{{ book.id }}">Delete</a> {{ book.title }}-{{ book.author }}-{{ book.rating }} <a href="/edit/{{ book.id }}">Edit</a> </li>
+        {% endfor %}
+      {% endif %}
+    </ul>
+
+    <a href="{{ url_for('add') }}">Add New Book</a>
+  </body>
+</html>
